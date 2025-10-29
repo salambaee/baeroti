@@ -31,7 +31,8 @@ class DatabaseHelper {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT NOT NULL,
         description TEXT,
-        price BIGINT NOT NULL
+        price BIGINT NOT NULL,
+        image TEXT
       )
     ''');
 
@@ -50,31 +51,36 @@ class DatabaseHelper {
     await db.insert('products', {
       'name': 'Roti Tawar',
       'description': 'Roti tawar lembut dan segar',
-      'price': 5000
+      'price': 5000,
+      'image': 'https://www.tokomesin.com/wp-content/uploads/2017/12/roti-tawar-tepung-serbaguna-1.jpg'
     });
 
     await db.insert('products', {
       'name': 'Roti Coklat',
       'description': 'Roti manis dengan isi coklat',
-      'price': 8000
+      'price': 8000,
+      'image': 'https://img.lazcdn.com/g/p/bd73fbe6c7d15cdf18249bed27e07053.jpg_720x720q80.jpg'
     });
 
     await db.insert('products', {
-      'name': 'Kue Keju',
-      'description': 'Kue lembut dengan topping keju',
-      'price': 12000
+      'name': 'Roti Keju',
+      'description': 'Roti lembut dengan topping keju',
+      'price': 12000,
+      'image': 'https://www.tokomesin.com/wp-content/uploads/2017/11/roti-keju1.jpg'
     });
 
     await db.insert('products', {
       'name': 'Roti Manis',
       'description': 'Roti manis dengan selai di dalamnya',
-      'price': 7000
+      'price': 7000,
+      'image': 'https://www.tokomesin.com/wp-content/uploads/2017/10/roti-manis-tidak-keras-tokomesin.jpg'
     });
 
     await db.insert('products', {
       'name': 'Donat Coklat',
       'description': 'Donat empuk dengan lapisan coklat',
-      'price': 6000
+      'price': 6000,
+      'image': 'https://www.tulipchocolate.com/hs-fs/hubfs/donat%20warna%20warni.jpg?width=521&name=donat%20warna%20warni.jpg'
     });
   }
 

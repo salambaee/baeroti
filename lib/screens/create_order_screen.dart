@@ -25,50 +25,131 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       appBar: AppBar(
         title: Text("Pesan ${widget.product['name']}"),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
-              Text(
-                widget.product['description'] ?? "",
-                style: TextStyle(fontSize: 16),
-              ),
-              SizedBox(height: 16),
-              TextFormField(
-                controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: "Nama Pelanggan",
-                  border: OutlineInputBorder(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (widget.product['image'] != null)
+                          Container(
+                            height: 200,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(12),
+                              image: DecorationImage(
+                                image: NetworkImage(widget.product['image']),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          )
+                        else
+                          Container(
+                            height: 200,
+                            width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: Colors.grey[300],
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Icon(
+                              Icons.image_not_supported,
+                              size: 80,
+                              color: Colors.grey[600],
+                            ),
+                          ),
+
+                        SizedBox(height: 16),
+                        Text(
+                          widget.product['description'] ?? "",
+                          style: TextStyle(fontSize: 16),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: 16),
+
+                        // 🧾 Form input seperti semula
+                        TextFormField(
+                          controller: _nameController,
+                          decoration: InputDecoration(
+                            hintText: "Nama Lengkap",
+                            hintStyle: TextStyle(color: Colors.grey[500]),
+                            prefixIcon: Icon(Icons.person, color: Colors.grey[600]),
+                            filled: true,
+                            fillColor: Colors.indigo[50],
+                            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          validator: (value) => value!.isEmpty ? "Nama wajib diisi" : null,
+                        ),
+                        SizedBox(height: 12),
+                        TextFormField(
+                          controller: _phoneController,
+                          keyboardType: TextInputType.phone,
+                          decoration: InputDecoration(
+                            hintText: "No HP",
+                            hintStyle: TextStyle(color: Colors.grey[500]),
+                            prefixIcon: Icon(Icons.phone, color: Colors.grey[600]),
+                            filled: true,
+                            fillColor: Colors.indigo[50],
+                            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          validator: (value) => value == null || value.isEmpty
+                              ? "No HP wajib diisi"
+                              : null,
+                        ),
+                        SizedBox(height: 12),
+                        TextFormField(
+                          controller: _quantityController,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            hintText: "Jumlah",
+                            hintStyle: TextStyle(color: Colors.grey[500]),
+                            prefixIcon: Icon(Icons.confirmation_num, color: Colors.grey[600]),
+                            filled: true,
+                            fillColor: Colors.indigo[50],
+                            contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          validator: (value) => int.tryParse(value ?? "") == null
+                              ? "Masukkan angka"
+                              : null,
+                        ),
+                        SizedBox(height: 80),
+                      ],
+                    ),
+                  ),
                 ),
-                validator: (value) =>
-                value!.isEmpty ? "Nama wajib diisi" : null,
               ),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                decoration: InputDecoration(
-                  labelText: "No HP",
-                  border: OutlineInputBorder(),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: ElevatedButton(
+                  onPressed: _submitOrder,
+                  child: Text("Buat Pesanan"),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blue,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    minimumSize: Size(double.infinity, 50),
+                  ),
                 ),
-              ),
-              SizedBox(height: 12),
-              TextFormField(
-                controller: _quantityController,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: "Jumlah",
-                  border: OutlineInputBorder(),
-                ),
-                validator: (value) =>
-                int.tryParse(value ?? "") == null ? "Masukkan angka" : null,
-              ),
-              SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: _submitOrder,
-                child: Text("Buat Pesanan"),
               )
             ],
           ),
@@ -76,6 +157,7 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       ),
     );
   }
+
 
   Future<Position?> _getLocation() async {
     bool serviceEnabled;
@@ -107,7 +189,6 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
       return null;
     }
 
-    // Ambil posisi
     return await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high);
   }
@@ -122,12 +203,12 @@ class _CreateOrderScreenState extends State<CreateOrderScreen> {
 
       Position? position = await _getLocation();
 
-      Navigator.pop(context); // hilangkan loading
+      Navigator.pop(context);
 
       if (position == null) {
-        // ScaffoldMessenger.of(context).showSnackBar(
-        //   SnackBar(content: Text("Tidak bisa mendapatkan lokasi")),
-        // );
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text("Tidak bisa mendapatkan lokasi")),
+        );
         return;
       }
 

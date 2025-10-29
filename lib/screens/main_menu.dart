@@ -67,27 +67,25 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                         child: Container(
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: Colors.brown[100],
                             borderRadius: BorderRadius.circular(10),
+                            image: product['image'] != null ? DecorationImage(image: NetworkImage(product['image']), fit: BoxFit.cover,) : null,
                           ),
-                          child: Center(
-                            child: Text(
-                              product['name'],
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold),
+                          child: product['image'] == null ? Center (
+                            child: Text(product['name'], textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                             ),
-                          ),
+                          ) : null,
                         ),
                       ),
-                      SizedBox(height: 8),
+                      Text(
+                        "${product['name']}",
+                        style: TextStyle(
+                          fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
                       Text(
                         "Rp ${product['price']}",
                         style: TextStyle(
                             fontSize: 14, fontWeight: FontWeight.w600),
                       ),
-                      SizedBox(height: 4),
                       Text(
                         product['description'] ?? "",
                         maxLines: 2,
